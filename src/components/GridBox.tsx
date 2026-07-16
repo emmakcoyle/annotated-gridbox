@@ -19,7 +19,7 @@ export default (() => {
 
     return (
       <div class="grid-box">
-        <p class="section-label">Practice grid</p>
+        <p class="section-label">Browse by Category</p>
         <table class="index-grid">
           <tr>
             <th></th>
