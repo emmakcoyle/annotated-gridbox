@@ -1,17 +1,6 @@
 import { createRequire } from 'module';
 
 createRequire(import.meta.url);
-
-// node_modules/@quartz-community/utils/dist/lang.js
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
-
-// src/components/styles/example.scss
-var example_default = ".example-component {\n  padding: 8px 16px;\n  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n  color: white;\n  border-radius: 4px;\n  font-weight: 600;\n  display: inline-block;\n}";
-
-// src/components/scripts/example.inline.ts
-var example_inline_default = 'function l(){let e=window.location.pathname;return e.startsWith("/")&&(e=e.slice(1)),e.endsWith("/")&&(e=e.slice(0,-1)),e||"index"}function r(){let e=document.querySelectorAll(".example-component");if(e.length===0)return;let t=[];function o(n){(n.ctrlKey||n.metaKey)&&n.shiftKey&&n.key.toLowerCase()==="e"&&(n.preventDefault(),console.log("[ExampleComponent] Keyboard shortcut triggered!"))}document.addEventListener("keydown",o),t.push(()=>document.removeEventListener("keydown",o));for(let n of e){let i=()=>{console.log("[ExampleComponent] Clicked!")};n.addEventListener("click",i),t.push(()=>n.removeEventListener("click",i))}typeof window<"u"&&window.addCleanup&&window.addCleanup(()=>{t.forEach(n=>n())}),console.log("[ExampleComponent] Initialized with",e.length,"component(s)")}document.addEventListener("nav",e=>{let t=e.detail?.url||l();console.log("[ExampleComponent] Navigation to:",t),r()});document.addEventListener("render",()=>{console.log("[ExampleComponent] Render event - re-initializing"),r()});document.addEventListener("prenav",()=>{let e=document.querySelector(".example-component");e&&sessionStorage.setItem("exampleScrollTop",e.scrollTop?.toString()||"0")});\n';
 var l;
 l = { __e: function(n2, l2, u3, t2) {
   for (var i2, o2, r2; l2 = l2.__; ) if ((i2 = l2.__c) && !i2.__) try {
@@ -29,23 +18,42 @@ function u2(e2, t2, n2, o2, i2, u3) {
   var a2, c2, p2 = t2;
   if ("ref" in p2) for (c2 in p2 = {}, t2) "ref" == c2 ? a2 = t2[c2] : p2[c2] = t2[c2];
   var l2 = { type: e2, props: p2, key: n2, ref: a2, __k: null, __: null, __b: 0, __e: null, __c: null, constructor: void 0, __v: --f2, __i: -1, __u: 0, __source: i2, __self: u3 };
+  if ("function" == typeof e2 && (a2 = e2.defaultProps)) for (c2 in a2) void 0 === p2[c2] && (p2[c2] = a2[c2]);
   return l.vnode && l.vnode(l2), l2;
 }
 
-// src/components/ExampleComponent.tsx
-var ExampleComponent_default = ((opts) => {
-  const { prefix = "", suffix = "", className = "example-component" } = opts ?? {};
-  const Component = (props) => {
-    const frontmatter = props.fileData?.frontmatter;
-    const title = frontmatter?.title ?? "Untitled";
-    const fullText = `${prefix}${title}${suffix}`;
-    return /* @__PURE__ */ u2("div", { class: classNames(className), children: fullText });
+// src/components/GridBox.tsx
+function slugify(v2) {
+  return v2.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+var GridBox_default = (() => {
+  const GridBox = ({ fileData, allFiles }) => {
+    if (fileData.slug !== "index") return null;
+    const sourceNotes = allFiles.filter((f3) => f3.frontmatter?.type === "source");
+    const kinds = Array.from(new Set(sourceNotes.map((f3) => String(f3.frontmatter?.kind ?? "")).filter(Boolean))).sort();
+    const modes = Array.from(new Set(sourceNotes.map((f3) => String(f3.frontmatter?.mode ?? "")).filter(Boolean))).sort();
+    if (kinds.length === 0 || modes.length === 0) return null;
+    const countFor = (kind, mode) => sourceNotes.filter((f3) => f3.frontmatter?.kind === kind && f3.frontmatter?.mode === mode).length;
+    return /* @__PURE__ */ u2("div", { class: "grid-box", children: [
+      /* @__PURE__ */ u2("p", { class: "section-label", children: "Practice grid" }),
+      /* @__PURE__ */ u2("table", { class: "index-grid", children: [
+        /* @__PURE__ */ u2("tr", { children: [
+          /* @__PURE__ */ u2("th", {}),
+          modes.map((m2, i2) => /* @__PURE__ */ u2("th", { children: /* @__PURE__ */ u2("a", { href: `./mode/${slugify(m2)}`, style: "color:inherit;", children: m2 }) }, i2))
+        ] }),
+        kinds.map((k2, ki) => /* @__PURE__ */ u2("tr", { children: [
+          /* @__PURE__ */ u2("th", { style: "text-align:left;", children: /* @__PURE__ */ u2("a", { href: `./kind/${slugify(k2)}`, style: "color:inherit;", children: k2 }) }),
+          modes.map((m2, mi) => {
+            const n2 = countFor(k2, m2);
+            return /* @__PURE__ */ u2("td", { children: n2 > 0 ? /* @__PURE__ */ u2("a", { href: `./grid/${slugify(k2)}--${slugify(m2)}`, children: n2 }) : "\u2014" }, mi);
+          })
+        ] }, ki))
+      ] })
+    ] });
   };
-  Component.css = example_default;
-  Component.afterDOMLoaded = example_inline_default;
-  return Component;
+  return GridBox;
 });
 
-export { ExampleComponent_default as ExampleComponent };
+export { GridBox_default as GridBox };
 //# sourceMappingURL=index.js.map
 //# sourceMappingURL=index.js.map
