@@ -8,7 +8,7 @@ export default (() => {
   const GridBox: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
     if (fileData.slug !== "index") return null
 
-    const sourceNotes = allFiles.filter((f) => f.frontmatter?.type === "source")
+const sourceNotes = allFiles.filter((f) => Boolean(f.frontmatter?.type))
     const kinds = Array.from(new Set(sourceNotes.map((f) => String(f.frontmatter?.kind ?? "")).filter(Boolean))).sort()
     const modes = Array.from(new Set(sourceNotes.map((f) => String(f.frontmatter?.mode ?? "")).filter(Boolean))).sort()
 

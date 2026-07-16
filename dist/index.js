@@ -29,7 +29,7 @@ function slugify(v2) {
 var GridBox_default = (() => {
   const GridBox = ({ fileData, allFiles }) => {
     if (fileData.slug !== "index") return null;
-    const sourceNotes = allFiles.filter((f3) => f3.frontmatter?.type === "source");
+    const sourceNotes = allFiles.filter((f3) => Boolean(f3.frontmatter?.type));
     const kinds = Array.from(new Set(sourceNotes.map((f3) => String(f3.frontmatter?.kind ?? "")).filter(Boolean))).sort();
     const modes = Array.from(new Set(sourceNotes.map((f3) => String(f3.frontmatter?.mode ?? "")).filter(Boolean))).sort();
     if (kinds.length === 0 || modes.length === 0) return null;
