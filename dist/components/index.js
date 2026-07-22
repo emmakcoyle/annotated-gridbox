@@ -34,7 +34,7 @@ var GridBox_default = (() => {
     const modes = Array.from(new Set(sourceNotes.map((f3) => String(f3.frontmatter?.mode ?? "")).filter(Boolean))).sort();
     if (kinds.length === 0 || modes.length === 0) return null;
     const countFor = (kind, mode) => sourceNotes.filter((f3) => f3.frontmatter?.kind === kind && f3.frontmatter?.mode === mode).length;
-    return /* @__PURE__ */ u2("div", { class: "grid-box", children: [
+    return /* @__PURE__ */ u2("div", { class: "grid-box mark-box", children: [
       /* @__PURE__ */ u2("p", { class: "section-label", children: "Browse by Category" }),
       /* @__PURE__ */ u2("table", { class: "index-grid", children: [
         /* @__PURE__ */ u2("tr", { children: [
