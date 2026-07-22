@@ -18,7 +18,7 @@ const sourceNotes = allFiles.filter((f) => Boolean(f.frontmatter?.type))
       sourceNotes.filter((f) => f.frontmatter?.kind === kind && f.frontmatter?.mode === mode).length
 
     return (
-      <div class="grid-box mark-box">
+      <div class="grid-box">
         <p class="section-label">Browse by Category</p>
         <table class="index-grid">
           <tr>
